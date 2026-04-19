@@ -1,0 +1,47 @@
+/* ============================= */
+/* MAIN WRAPPER */
+/* ============================= */
+main {
+  width: 100%;
+}
+
+/* ============================= */
+/* ALL SECTIONS */
+/* ============================= */
+main section {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+/* ============================= */
+/* FORCE ALL LEFT ALIGN */
+/* ============================= */
+#whatibring,
+#contact {
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* ============================= */
+/* SECTION DIVIDER */
+/* ============================= */
+main section:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+
+  width: 90%;
+  height: 1px;
+
+  background: rgba(148, 163, 184, 0.08);
+}
+
+/* ============================= */
+/* FULL WIDTH */
+/* ============================= */
+main section > * {
+  width: 100%;
+}

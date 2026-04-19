@@ -1,0 +1,73 @@
+/* ============================= */
+/* ABOUT SECTION */
+/* ============================= */
+.about {
+  text-align: left;
+}
+
+/* 🔥 REMOVE WIDTH LIMIT */
+.about .container {
+  width: 100%;
+  max-width: 1200px;   /* SAME AS OTHER SECTIONS */
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============================= */
+/* TITLE */
+/* ============================= */
+.about .section-title {
+  margin-bottom: 10px;
+}
+
+/* ============================= */
+/* TAGLINE */
+/* ============================= */
+.about-tagline {
+  color: #3b82f6;
+  font-weight: 600;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+/* ============================= */
+/* CONTENT CARD */
+/* ============================= */
+.about-content {
+  width: 100%;                  /* 🔥 FULL WIDTH */
+  box-sizing: border-box;       /* 🔥 PREVENT OVERFLOW */
+
+  background: rgba(15, 23, 42, 0.6);
+  padding: 40px;
+  border-radius: 16px;
+
+  border: 1px solid rgba(148, 163, 184, 0.15);
+
+  backdrop-filter: blur(10px);
+  transition: 0.3s ease;
+}
+
+/* HOVER */
+.about-content:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 10px 40px rgba(59,130,246,0.15);
+}
+
+/* ============================= */
+/* TEXT */
+/* ============================= */
+.about-text {
+  color: #94a3b8;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+@media (max-width: 768px) {
+  .about-content {
+    padding: 25px;
+  }
+}

@@ -1,0 +1,55 @@
+/* GRID */
+.strengths-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* CARD */
+.strength-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 22px;
+  border-radius: 14px;
+
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  min-height: 80px;
+}
+
+/* HOVER EFFECT */
+.strength-card:hover {
+  transform: translateY(-6px);
+  border-color: #3b82f6;
+  box-shadow: 0 10px 40px rgba(59,130,246,0.15);
+}
+
+/* ICON */
+.icon {
+  color: #3b82f6;
+  min-width: 22px;
+}
+
+/* TEXT */
+.strength-card p {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* FIX LAST ROW CENTER */
+.strengths-grid {
+  justify-content: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .strengths-grid {
+    grid-template-columns: 1fr;
+  }
+}
