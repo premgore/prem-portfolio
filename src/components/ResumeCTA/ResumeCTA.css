@@ -1,0 +1,96 @@
+/* ==========================================================================
+   RESUME CTA BANNER STYLING — WARM EDITORIAL
+   ========================================================================== */
+
+.resume-cta-section {
+  padding: 40px 0 80px;
+  background-color: var(--bg-primary);
+}
+
+.resume-cta-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--bg-secondary) 100%);
+  border: 1.5px solid var(--border-medium);
+  border-radius: 16px;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.resume-cta-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.resume-cta-title {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.25;
+  margin: 14px 0 12px;
+}
+
+.resume-cta-title em {
+  font-style: italic;
+  color: var(--accent-terracotta);
+}
+
+.resume-cta-description {
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  max-width: 580px;
+}
+
+.resume-cta-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.resume-hl-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.hl-icon {
+  color: var(--accent-terracotta);
+}
+
+.resume-cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+}
+
+.resume-download-main-btn {
+  width: 100%;
+  padding: 16px 24px;
+  font-size: 1rem;
+}
+
+.resume-preview-btn {
+  width: 100%;
+  padding: 12px 24px;
+  background-color: var(--bg-card);
+}
+
+@media (max-width: 1024px) {
+  .resume-cta-card {
+    grid-template-columns: 1fr;
+    padding: 32px 24px;
+    gap: 28px;
+  }
+}

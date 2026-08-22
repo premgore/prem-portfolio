@@ -1,73 +1,146 @@
-/* ============================= */
-/* ABOUT SECTION */
-/* ============================= */
-.about {
-  text-align: left;
+/* ==========================================================================
+   ABOUT / BACKGROUND STYLING — WARM EDITORIAL
+   ========================================================================== */
+
+.about-section {
+  background-color: var(--bg-primary);
 }
 
-/* 🔥 REMOVE WIDTH LIMIT */
-.about .container {
-  width: 100%;
-  max-width: 1200px;   /* SAME AS OTHER SECTIONS */
-  margin: 0 auto;
-  padding: 0 20px;
+.about-editorial-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.95fr;
+  gap: 48px;
+  align-items: start;
 }
 
-/* ============================= */
-/* TITLE */
-/* ============================= */
-.about .section-title {
-  margin-bottom: 10px;
+/* Story Column */
+.editorial-lead-para {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ink-primary);
+  margin-bottom: 24px;
+  border-left: 3px solid var(--accent-terracotta);
+  padding-left: 20px;
 }
 
-/* ============================= */
-/* TAGLINE */
-/* ============================= */
-.about-tagline {
-  color: #3b82f6;
-  font-weight: 600;
-  margin-bottom: 30px;
-  font-size: 16px;
-}
-
-/* ============================= */
-/* CONTENT CARD */
-/* ============================= */
-.about-content {
-  width: 100%;                  /* 🔥 FULL WIDTH */
-  box-sizing: border-box;       /* 🔥 PREVENT OVERFLOW */
-
-  background: rgba(15, 23, 42, 0.6);
-  padding: 40px;
-  border-radius: 16px;
-
-  border: 1px solid rgba(148, 163, 184, 0.15);
-
-  backdrop-filter: blur(10px);
-  transition: 0.3s ease;
-}
-
-/* HOVER */
-.about-content:hover {
-  border-color: #3b82f6;
-  box-shadow: 0 10px 40px rgba(59,130,246,0.15);
-}
-
-/* ============================= */
-/* TEXT */
-/* ============================= */
-.about-text {
-  color: #94a3b8;
-  font-size: 16px;
-  line-height: 1.8;
+.about-body-para {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
   margin-bottom: 18px;
 }
 
-/* ============================= */
-/* RESPONSIVE */
-/* ============================= */
-@media (max-width: 768px) {
-  .about-content {
-    padding: 25px;
+.about-body-para strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.about-principles-box {
+  margin-top: 28px;
+  padding: 24px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-medium);
+  border-radius: 12px;
+}
+
+.principles-title {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-terracotta);
+  margin-bottom: 14px;
+}
+
+.principles-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.principles-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.principle-check {
+  color: var(--accent-terracotta);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Code Manifesto Column */
+.developer-manifesto-card {
+  background-color: #1C1815;
+  border: 1px solid rgba(43, 38, 33, 0.2);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.manifesto-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background-color: #14110F;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-red { background-color: #E06C75; }
+.dot-yellow { background-color: #E5C07B; }
+.dot-green { background-color: #98C379; }
+
+.manifesto-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #A8A096;
+}
+
+.manifesto-code {
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.manifesto-code pre {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #E5E0DA;
+}
+
+.manifesto-footer {
+  padding: 10px 18px;
+  background-color: #14110F;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-terracotta);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .about-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
 }

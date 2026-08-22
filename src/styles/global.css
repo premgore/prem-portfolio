@@ -1,176 +1,355 @@
-/* ============================= */
-/* RESET */
-/* ============================= */
-* {
+/* ==========================================================================
+   PREM GORE PORTFOLIO — WARM EDITORIAL DESIGN SYSTEM
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS RESET & BOX SIZING
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* ============================= */
-/* ROOT */
-/* ============================= */
-html, body, #root {
+/* --------------------------------------------------------------------------
+   2. DESIGN TOKENS (WARM EDITORIAL PALETTE)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Surfaces */
+  --bg-primary: #FBF9F5;       /* Warm Alabaster / Ivory */
+  --bg-secondary: #F4EFEA;     /* Soft Parchment / Warm Linen */
+  --bg-card: #FFFFFF;          /* Pure Card Surface */
+  --bg-card-hover: #FCFAF7;    /* Subtle Warm Hover Card */
+  --bg-tag: #EFE9E1;           /* Warm Tag Background */
+  --bg-accent-subtle: rgba(195, 74, 38, 0.07);
+
+  /* Typography Colors (Warm Charcoal Inks) */
+  --ink-primary: #1C1815;      /* Deep Espresso Charcoal */
+  --ink-secondary: #544E47;    /* Warm Slate Brown */
+  --ink-muted: #827B73;        /* Muted Warm Stone */
+  --ink-light: #A8A096;        /* Subtle Border Inks */
+
+  /* Primary Accent: Muted Terracotta / Warm Copper */
+  --accent-terracotta: #C34A26;
+  --accent-terracotta-hover: #A73A18;
+  --accent-amber: #B8782E;
+  --accent-border: rgba(195, 74, 38, 0.25);
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(43, 38, 33, 0.08);
+  --border-medium: rgba(43, 38, 33, 0.14);
+  --border-accent: rgba(195, 74, 38, 0.35);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(43, 38, 33, 0.04);
+  --shadow-md: 0 6px 20px rgba(43, 38, 33, 0.06);
+  --shadow-lg: 0 16px 36px rgba(43, 38, 33, 0.08);
+  --shadow-hover: 0 12px 30px rgba(195, 74, 38, 0.12);
+
+  /* Typography Stacks */
+  --font-serif: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Layout */
+  --max-width: 1240px;
+  --header-height: 76px;
+}
+
+/* --------------------------------------------------------------------------
+   3. BASE STYLES
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--ink-primary);
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle editorial paper grain texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
-  overflow-x: hidden;
+  background-image: radial-gradient(rgba(43, 38, 33, 0.02) 1px, transparent 0);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 9999;
 }
 
-/* ============================= */
-/* THEME */
-/* ============================= */
-:root {
-  --bg-dark: #020617;
-  --bg-main: #0a0a0f;
-  --primary: #3b82f6;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-}
-
-/* ============================= */
-/* BODY BACKGROUND (RESTORED 🔥) */
-/* ============================= */
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
-  color: var(--text);
-  line-height: 1.6;
-
-  background:
-    radial-gradient(circle at 20% 30%, rgba(59,130,246,0.15), transparent 40%),
-    radial-gradient(circle at 80% 20%, rgba(99,102,241,0.12), transparent 40%),
-    linear-gradient(180deg, #020617 0%, #0a0a0f 100%);
-}
-
-/* ============================= */
-/* MAIN FIX */
-/* ============================= */
 #root {
-  background: transparent;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* ============================= */
-/* CONTAINER */
-/* ============================= */
+/* --------------------------------------------------------------------------
+   4. LAYOUT UTILITIES
+   -------------------------------------------------------------------------- */
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 28px;
 }
 
-/* ============================= */
-/* SECTIONS */
-/* ============================= */
-section {
-  width: 100%;
-  min-height: 100vh;
-  padding: 120px 0 80px;
+.section {
+  padding: 100px 0;
   position: relative;
 }
 
-/* FIX HEADER OVERLAP */
-section::before {
+.section-secondary {
+  background-color: var(--bg-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   5. EDITORIAL TYPOGRAPHY
+   -------------------------------------------------------------------------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  margin-bottom: 12px;
+}
+
+.eyebrow::before {
   content: "";
-  display: block;
-  height: 100px;
-  margin-top: -100px;
-  visibility: hidden;
+  display: inline-block;
+  width: 18px;
+  height: 1.5px;
+  background-color: var(--accent-terracotta);
 }
 
-/* HERO FIX */
-#hero {
-  padding-top: 120px;
+.section-header {
+  margin-bottom: 56px;
 }
 
-/* ============================= */
-/* HEADINGS */
-/* ============================= */
+.section-header.center {
+  text-align: center;
+}
+
+.section-header.center .eyebrow::before {
+  display: none;
+}
+
 .section-title {
-  font-size: 42px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 20px;
-  position: relative;
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink-primary);
+  letter-spacing: -0.02em;
 }
 
-.section-title::after {
-  content: "";
-  position: absolute;
-  bottom: -8px;
-  left: 0;
-  width: 60px;
-  height: 3px;
-  background: var(--primary);
+.section-title em {
+  font-style: italic;
+  color: var(--accent-terracotta);
 }
 
-/* ============================= */
-/* BUTTON */
-/* ============================= */
+.section-subtitle {
+  font-size: 1.125rem;
+  color: var(--ink-secondary);
+  max-width: 680px;
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
+.section-header.center .section-subtitle {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --------------------------------------------------------------------------
+   6. BUTTONS & ACTIONS
+   -------------------------------------------------------------------------- */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-
-  padding: 12px 24px;
-  border-radius: 10px;
-  border: none;
+  padding: 14px 28px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
-
-  font-weight: 500;
-  transition: all 0.3s ease;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid transparent;
 }
 
 .btn-primary {
-  background: var(--primary);
-  color: white;
+  background-color: var(--ink-primary);
+  color: #FFFFFF;
+  border-color: var(--ink-primary);
 }
 
 .btn-primary:hover {
+  background-color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(59,130,246,0.3);
+  box-shadow: 0 8px 24px rgba(195, 74, 38, 0.25);
 }
 
-/* ============================= */
-/* CARD */
-/* ============================= */
-.card {
-  background: rgba(15, 23, 42, 0.6);
-  border-radius: 16px;
-  padding: 24px;
-
-  border: 1px solid rgba(148, 163, 184, 0.1);
-  backdrop-filter: blur(10px);
-
-  transition: all 0.3s ease;
+.btn-accent {
+  background-color: var(--accent-terracotta);
+  color: #FFFFFF;
+  border-color: var(--accent-terracotta);
 }
 
-.card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(59,130,246,0.4);
-  box-shadow: 0 10px 40px rgba(59,130,246,0.15);
+.btn-accent:hover {
+  background-color: var(--accent-terracotta-hover);
+  border-color: var(--accent-terracotta-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(195, 74, 38, 0.3);
 }
 
-/* ============================= */
-/* ANIMATION */
-/* ============================= */
+.btn-outline {
+  background-color: transparent;
+  color: var(--ink-primary);
+  border-color: var(--border-medium);
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-card);
+  border-color: var(--ink-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--ink-primary);
+  padding: 10px 16px;
+}
+
+.btn-ghost:hover {
+  color: var(--accent-terracotta);
+}
+
+/* --------------------------------------------------------------------------
+   7. BADGES & TAGS
+   -------------------------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge-terracotta {
+  background-color: var(--bg-accent-subtle);
+  color: var(--accent-terracotta);
+  border: 1px solid var(--accent-border);
+}
+
+.badge-neutral {
+  background-color: var(--bg-tag);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.badge-live {
+  background-color: rgba(46, 125, 50, 0.08);
+  color: #2E7D32;
+  border: 1px solid rgba(46, 125, 50, 0.2);
+}
+
+.badge-live::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #2E7D32;
+}
+
+/* --------------------------------------------------------------------------
+   8. CARD STYLES
+   -------------------------------------------------------------------------- */
+.editorial-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card:hover {
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+/* --------------------------------------------------------------------------
+   9. SCROLL REVEAL ANIMATIONS
+   -------------------------------------------------------------------------- */
 .fade-in-section {
   opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.7s ease;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
 
-.animate-in {
+.fade-in-section.animate-in {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* 🚨 FINAL OVERFLOW KILL */
-html, body, #root, main {
-  overflow-x: hidden;
-  width: 100%;
+/* --------------------------------------------------------------------------
+   10. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .section-title {
+    font-size: 2.35rem;
+  }
+  .section {
+    padding: 80px 0;
+  }
 }
 
-/* Prevent any element from breaking layout */
-* {
-  max-width: 100%;
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+  .section {
+    padding: 64px 0;
+  }
+  .section-title {
+    font-size: 2rem;
+  }
+  .section-subtitle {
+    font-size: 1rem;
+  }
+  .section-header {
+    margin-bottom: 40px;
+  }
 }
